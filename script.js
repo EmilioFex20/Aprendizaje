@@ -78,6 +78,11 @@ canvas.addEventListener('mousemove', (e) => {
     drawFree(e.offsetX, e.offsetY);
 });
 
+// Si el ratón se suelta fuera del lienzo, dejar de dibujar
+window.addEventListener('mouseup', (e) => {
+    if (e.target !== canvas) drawing = false;
+});
+
 canvas.addEventListener('mouseup', (e) => {
     if (!drawing) return;
     drawing = false;
